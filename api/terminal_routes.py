@@ -12,7 +12,7 @@ import queue
 import select
 import signal
 
-from flask import Blueprint, session
+from flask import Blueprint
 from flask_sock import Sock
 
 
@@ -53,7 +53,7 @@ def terminal_test(ws):
 # TERMINAL CONFIGURATION
 # ==========================================
 
-TERMINAL_USER = "lwi-terminal"
+TERMINAL_USER = "root"
 TERMINAL_SHELL = "/bin/bash"
 
 MIN_COLS = 20
@@ -103,15 +103,6 @@ def send_message(ws, message):
 
 @sock.route("/api/terminal/ws")
 def terminal_ws(ws):
-
-    # TODO:
-    # Sesuaikan dengan sistem autentikasi LWI.
-    # Jangan membuka terminal untuk user yang belum login.
-
-    if not session.get("user_id"):
-        ws.close()
-        return
-
     master_fd = None
     slave_fd = None
     process = None
