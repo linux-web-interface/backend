@@ -72,7 +72,7 @@ def send_message(ws, message):
 # WEBSOCKET ROUTE
 # ==========================================
 
-@sock.route("/terminal/ws")
+@sock.route("/api/terminal/ws")
 def terminal_ws(ws):
 
     # TODO:
