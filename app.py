@@ -25,11 +25,10 @@ CORS(
 app.register_blueprint(browseBp, url_prefix="/api")
 app.register_blueprint(desktopBp, url_prefix="/api")
 app.register_blueprint(editorBp, url_prefix="/api")
-app.register_blueprint(terminalBp)
 
 # Initialize WebSocket
 sock.init_app(app)
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=5000, debug=True, use_reloader=False,)
