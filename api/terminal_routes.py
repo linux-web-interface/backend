@@ -19,6 +19,35 @@ from flask_sock import Sock
 terminalBp = Blueprint("terminal", __name__)
 sock = Sock()
 
+@sock.route("/api/terminal/test")
+def terminal_test(ws):
+    print("[WS TEST] Client connected")
+
+    try:
+        ws.send(json.dumps({
+            "type": "output",
+            "data": "WebSocket connection successful!\r\n"
+        }))
+
+        while True:
+            message = ws.receive()
+
+            if message is None:
+                break
+
+            print("[WS TEST] Received:", message)
+
+            ws.send(json.dumps({
+                "type": "output",
+                "data": f"Received: {message}\r\n"
+            }))
+
+    except Exception:
+        import traceback
+        traceback.print_exc()
+
+    finally:
+        print("[WS TEST] Client disconnected")
 
 # ==========================================
 # TERMINAL CONFIGURATION
@@ -237,14 +266,9 @@ def terminal_ws(ws):
             if process.poll() is not None:
                 break
 
-    except Exception as error:
-        send_message(
-            ws,
-            {
-                "type": "error",
-                "data": str(error),
-            },
-        )
+    except Exception:
+      import traceback
+      traceback.print_exc()
 
     finally:
         stopped.set()
