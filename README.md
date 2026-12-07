@@ -79,7 +79,7 @@ Gunakan instruksi ini jika ingin menjalankan backend secara terpisah untuk penge
 Masuk ke direktori backend:
 
 ```bash
-cd web-debian-api
+cd backend
 ```
 
 Buat dan aktifkan virtual environment:
